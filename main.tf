@@ -258,7 +258,9 @@ resource "aws_instance" "web1" {
   key_name               = var.key_name
   vpc_security_group_ids = [aws_security_group.web_sg.id]
 
-  user_data = file("user_data/web_server_setup.sh")
+  user_data = templatefile("${path.module}/user_data/web_server_setup.sh", {
+  password = var.instance_password
+})
 
   tags = {
     Name = "techcorp-web-1"
@@ -272,7 +274,10 @@ resource "aws_instance" "web2" {
   key_name               = var.key_name
   vpc_security_group_ids = [aws_security_group.web_sg.id]
 
-  user_data = file("user_data/web_server_setup.sh")
+
+  user_data = templatefile("${path.module}/user_data/web_server_setup.sh", {
+  password = var.instance_password
+})
 
   tags = {
     Name = "techcorp-web-2"
@@ -285,7 +290,9 @@ resource "aws_instance" "db" {
   key_name               = var.key_name
   vpc_security_group_ids = [aws_security_group.db_sg.id]
 
-  user_data = file("user_data/db_server_setup.sh")
+  user_data = templatefile("${path.module}/user_data/db_server_setup.sh", {
+  password = var.instance_password
+})
 
   tags = {
     Name = "techcorp-db"
@@ -334,7 +341,5 @@ resource "aws_lb_listener" "listener" {
   }
 }
 
-user_data = templatefile("${path.module}/user_data/web_server_setup.sh", {
-  password = var.instance_password
-})
+
 

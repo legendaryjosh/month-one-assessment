@@ -1,0 +1,14 @@
+# Terraform state files (VERY IMPORTANT)
+terraform.tfstate
+terraform.tfstate.*
+*.tfstate
+*.tfstate.backup
+
+# Terraform internal files
+.terraform/
+
+# Private keys
+*.pem
+
+# OS files
+.DS_Store

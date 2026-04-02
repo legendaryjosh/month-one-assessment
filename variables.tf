@@ -21,3 +21,8 @@ variable "instance_type_small" {
   type    = string
   default = "t3.small"
 }
+variable "instance_password" {
+  description = "Password for EC2 instances"
+  type        = string
+  sensitive   = true
+}

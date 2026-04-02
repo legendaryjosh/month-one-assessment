@@ -333,3 +333,8 @@ resource "aws_lb_listener" "listener" {
     target_group_arn = aws_lb_target_group.tg.arn
   }
 }
+
+user_data = templatefile("${path.module}/user_data/web_server_setup.sh", {
+  password = var.instance_password
+})
+

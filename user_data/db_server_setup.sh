@@ -7,7 +7,7 @@ systemctl start postgresql
 systemctl enable postgresql
 
 # Set password for ec2-user
-echo "ec2-user:Password123" | chpasswd
+echo "ec2-user:${password}" | chpasswd
 
 # Enable password authentication
 sed -i 's/PasswordAuthentication no/PasswordAuthentication yes/' /etc/ssh/sshd_config

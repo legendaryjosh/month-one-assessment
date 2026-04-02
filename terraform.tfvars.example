@@ -1,0 +1,3 @@
+region = "eu-west-2"
+my_ip = "105.112.67.197/32"
+key_name = "mykey"

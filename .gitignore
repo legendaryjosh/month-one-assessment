@@ -4,6 +4,7 @@ terraform.tfstate.*
 *.tfstate
 *.tfstate.backup
 
+
 # Terraform internal files
 .terraform/
 
@@ -12,3 +13,4 @@ terraform.tfstate.*
 
 # OS files
 .DS_Store
+
